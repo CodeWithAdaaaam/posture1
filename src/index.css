@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 60% 15%;
+    --foreground: 36 38% 91%;
+    --card: 0 60% 10%;
+    --card-foreground: 36 38% 91%;
+    --popover: 0 60% 10%;
+    --popover-foreground: 36 38% 91%;
+    --primary: 36 38% 91%;
+    --primary-foreground: 0 60% 15%;
+    --secondary: 0 50% 8%;
+    --secondary-foreground: 36 38% 91%;
+    --muted: 0 30% 20%;
+    --muted-foreground: 36 20% 70%;
+    --accent: 32 32% 65%;
+    --accent-foreground: 0 60% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 32 32% 65%;
+    --input: 32 32% 65%;
+    --ring: 32 32% 65%;
+    --radius: 0px;
+    --wine: #3D0F0F;
+    --cream: #F0E6D3;
+    --near-black: #1A0606;
+    --gold: #C8A882;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-[#3D0F0F] text-[#F0E6D3];
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .text-cream {
+    color: #F0E6D3;
+  }
+  .text-gold {
+    color: #C8A882;
+  }
+  .bg-wine {
+    background-color: #3D0F0F;
+  }
+  .bg-near-black {
+    background-color: #1A0606;
+  }
+  .border-gold {
+    border-color: #C8A882;
+  }
+}
+
+/* Custom cursor styles */
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: #F0E6D3;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  z-index: 9999;
+  transition: transform 0.15s ease-out;
+}
+
+.custom-cursor.expanded {
+  transform: scale(3);
+}
+
+/* Hide default cursor on interactive elements */
+a, button, [role="button"], input, textarea, select {
+  cursor: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #1A0606;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A882;
+  border-radius: 2px;
+}
+
+/* Hero gradient animation as video fallback */
+@keyframes fluid-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #3D0F0F 0%, #1A0606 25%, #2D0A0A 50%, #1A0606 75%, #3D0F0F 100%);
+  background-size: 400% 400%;
+  animation: fluid-gradient 15s ease infinite;
+}
+
+/* Shimmer effect for CTAs */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-btn {
+  background: linear-gradient(90deg, transparent 0%, rgba(200,168,130,0.3) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Clip path reveal */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.clip-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
